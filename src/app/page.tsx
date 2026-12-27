@@ -1,5 +1,5 @@
 "use client";
-
+import CecChatbot from "@/components/CecChatbot";
 import { useEffect, useState } from "react";
 import {
   X,
@@ -949,11 +949,7 @@ export default function Home() {
               style={{ backgroundColor: "#141414", borderColor: "rgba(20,20,20,0.25)" }}
               className="relative w-full h-[calc(100vh-120px)] min-h-[540px] max-h-[820px] border overflow-hidden"
             >
-              <img
-                src="/images/corporate-eco-circle-office.png"
-                alt="Corporate Eco Circle Office"
-                className="w-full h-full object-cover object-center block"
-              />
+              <CecAiCoreDiagram />
 
               {showReflection && (
                 <div
@@ -976,11 +972,7 @@ export default function Home() {
           <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5">
               <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-[#C59B27]/35 bg-[#1C1C1C] shadow-2xl">
-                <img
-                  src="/images/2nd-ai.jpeg"
-                  alt="AI First Architecture"
-                  className="w-full h-full object-cover"
-                />
+                <CecAiCoreDiagram />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#141414]/75 via-transparent to-transparent" />
               </div>
             </div>
@@ -2225,6 +2217,8 @@ export default function Home() {
           </div>
         </section>
       )}
-    </main>
+    
+      <CecChatbot />
+</main>
   );
 }
