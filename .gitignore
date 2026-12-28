@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local backups and dev logs
+*.bak
+*.bak-*
+dev-500.log

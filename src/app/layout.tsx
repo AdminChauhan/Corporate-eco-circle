@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import CecChatbot from "@/components/CecChatbot";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: [{ url: "/icon", type: "image/png" }, { url: "/cec-logo.svg", type: "image/svg+xml" }],
   },
 };
 
@@ -44,6 +45,7 @@ export default function RootLayout({
         className={`${inter.className} antialiased selection:bg-[#FAC106] selection:text-[#61210F]`}
       >
         {children}
+        <CecChatbot />
       </body>
     </html>
   );

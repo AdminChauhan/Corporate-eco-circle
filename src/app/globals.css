@@ -7,3 +7,42 @@ body {
   margin: 0;
   padding: 0;
 }
+
+@keyframes cec-ai-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cec-ai-spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes cec-ai-pulse {
+  0%, 100% { transform: scale(0.94); opacity: 0.72; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+.cec-ai-ring-cw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cec-ai-spin 26s linear infinite;
+}
+
+.cec-ai-ring-ccw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cec-ai-spin-reverse 18s linear infinite;
+}
+
+.cec-ai-ring-fast {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cec-ai-spin 9s linear infinite;
+}
+
+.cec-ai-core-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cec-ai-pulse 3.6s ease-in-out infinite;
+}
