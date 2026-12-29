@@ -29,10 +29,14 @@ function todayKey(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
+function cleanEnvValue(val: string | undefined): string {
+  return (val || "").trim().replace(/^["']|["']$/g, "");
+}
+
 function getSecret(): string {
   return (
-    process.env.CEC_AI_COOKIE_SECRET ||
-    process.env.GEMINI_API_KEY ||
+    cleanEnvValue(process.env.CEC_AI_COOKIE_SECRET) ||
+    cleanEnvValue(process.env.GEMINI_API_KEY) ||
     "cec-ai-dev-secret"
   );
 }
@@ -99,7 +103,7 @@ async function generateWithGeminiImage(params: {
   fileBase64?: string;
 }): Promise<{ imageDataUrl: string | null }> {
   const { apiKey, prompt, fileName, fileMime, fileBase64 } = params;
-  const configuredModel = process.env.GEMINI_IMAGE_MODEL?.trim();
+  const configuredModel = cleanEnvValue(process.env.GEMINI_IMAGE_MODEL);
 
   const imgPrompt = fileBase64
     ? `${prompt || "Recreate this image cleanly."} (Reference file attached: ${fileName || "image"})`
@@ -195,7 +199,7 @@ async function callGeminiChatWithFallback(params: {
   apiKey: string;
   parts: Record<string, unknown>[];
 }) {
-  const primary = process.env.GEMINI_CHAT_MODEL?.trim() || "gemini-3.5-flash-lite";
+  const primary = cleanEnvValue(process.env.GEMINI_CHAT_MODEL) || "gemini-3.5-flash-lite";
   const models = Array.from(
     new Set([primary, "gemini-2.5-flash", "gemini-2.5-flash-lite"])
   );
@@ -313,7 +317,7 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = cleanEnvValue(process.env.GEMINI_API_KEY);
   if (!apiKey) {
     return NextResponse.json({
       text:
